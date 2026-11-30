@@ -358,7 +358,7 @@ int main(int argc, char* argv[]) {
 		{
 			if (event.type == sf::Event::Closed)
 				window.close();
-			if (event.key.code == sf::Keyboard::Q)
+			if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Q)
 				window.close();
 		}
 
@@ -371,6 +371,8 @@ int main(int argc, char* argv[]) {
 			spr.setPosition(size/2, size/2);
 			out.draw(spr);
 		}
+		//out's GL context is active after drawing to it; switch back before presenting
+		window.setActive(true);
 		window.display();
 
             record(out, record_frameskip, record_folder);
