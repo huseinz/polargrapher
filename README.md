@@ -1,14 +1,16 @@
-   polargrapher - plot arbitrary polar functions
+# polargrapher
 
-######USAGE
+Plot arbitrary polar functions.
+
+## Usage
 ```
 polargrapher [OPTION]... [FILE]...
 ```
 
-######DESCRIPTION
+## Description
    Plots arbitrary polar functions from file. Can also write frames to image files.
 
-######OPTIONS
+## Options
 ```
 -f      fullscreen mode
 
@@ -34,7 +36,7 @@ Pressing `q` will exit the program.
 
 The above options can also be defined directly in the input files. They must be defined on their own lines and will override the command line options. 
 
-######DEFINING FUNCTIONS
+## Defining functions
 
 Functions to be plotted are first declared using the `function` keyword followed by the function itself.   
 The syntax is the muparser library's syntax, which is intuitive and easy to use. It's just like using Wolfram Alpha.  
@@ -83,19 +85,19 @@ rotation_speed       pi/10000
 end
 ```
 
-######BUILDING
+## Building
 
-Dependencies: 
-	libsfml (make sure this is SFML 2 and not SFML 1.6)
-	libmuparser
+Dependencies:
+- libsfml (make sure this is SFML 2, not SFML 1.6 or SFML 3)
+- libmuparser
+
+On macOS, install them with `brew install sfml@2 muparser`. The Makefile finds Homebrew's paths automatically.
 
 Once dependencies are installed, simply run `make`.
 
-This program is intended for Unix-like environments, but this is only due to the pathname syntax in the `record()` function. Changing this to Windows compatible syntax should be all that needs to be changed, I just haven't gotten around to making an ifdef for it.
+This program needs a POSIX `getopt()` (from `unistd.h`) for command line parsing. On Windows, build it with MinGW/MSYS2 or Cygwin, which provide one; MSVC does not.
 
-######TODO
-
-Allow user to set where output images are written to
+## Todo
 
 Improve documentation
 
